@@ -48,7 +48,7 @@ source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Heavy ML packages (TensorFlow, dlib, etc.) in `requirements.txt` are optional for a minimal run; core app needs at least **Flask**, **flask-cors**, **python-dotenv**, **OpenCV**, **numpy** (see `advanced_detector.py`).
+Heavy ML packages (TensorFlow, Keras, MediaPipe, dlib, face-recognition) in `requirements.txt` are optional for a minimal run: no code in this repository currently imports them. The core app needs at least **Flask**, **flask-cors**, **OpenCV** and **numpy** (see `app.py` and `advanced_detector.py`). **python-dotenv** is optional too: it only loads `.env`, so without it you must set the variables from the next step in your shell instead.
 
 ### 2. Environment (optional email)
 
@@ -72,6 +72,8 @@ Use the same interpreter that installed dependencies (activated venv or `.venv/b
 ```bash
 python app.py
 ```
+
+> **Note:** `python app.py` starts Flask in **debug mode** and listens on **all network interfaces** (`0.0.0.0:5000`), and `/admin` has no login. Run it only on a trusted network, or edit the last line of `app.py` (for example `app.run(debug=False, host='127.0.0.1', port=5000)`) before letting anyone else reach it.
 
 | URL | Purpose |
 |-----|---------|
